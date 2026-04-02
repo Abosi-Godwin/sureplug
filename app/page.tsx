@@ -3,16 +3,16 @@
 import { useState, useEffect } from "react";
 
 import Navbar from "../components/Navbar";
-import HeroSection from "/components/HeroSection";
-import HowItWorksSection from "/components/HowItWorksSection";
-import FeaturedPartsSection from "/components/FeaturedPartsSection";
-import CategoriesSection from "/components/CategoriesSection";
-import BrandsSection from "/components/BrandsSection";
-import MechanicsSection from "/components/MechanicsSection";
-import TestimonialsSection from "/components/TestimonialsSection";
-import FAQSection from "/components/FAQSection";
-import ContactSection from "/components/ContactSection";
-import Footer from "/components//Footer";
+import HeroSection from "../components/HeroSection";
+import HowItWorksSection from "../components/HowItWorksSection";
+import FeaturedPartsSection from "../components/FeaturedPartsSection";
+import CategoriesSection from "../components/CategoriesSection";
+import BrandsSection from "../components/BrandsSection";
+import MechanicsSection from "../components/MechanicsSection";
+import TestimonialsSection from "../components/TestimonialsSection";
+import FAQSection from "../components/FAQSection";
+import ContactSection from "../components/ContactSection";
+import Footer from "../components/Footer";
 
 export default function HomePage() {
     const [scrolled, setScrolled] = useState<boolean>(false);

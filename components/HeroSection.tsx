@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { HERO_SLIDES, STATS } from "@/lib/data";
+import { HERO_SLIDES, STATS } from "../lib/data";
 
 const BRANDS = ["Mercedes-Benz", "Lexus"] as const;
 
@@ -67,7 +67,7 @@ export default function HeroSection() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -16 }}
                             transition={{ duration: 0.45, ease: "easeOut" }}
-                            className="font-display text-white leading-[1.02] mb-5 whitespace-pre-line"
+                            className="font-display line-clamp-2 text-white leading-[1.02] mb-5 whitespace-pre-line"
                             style={{ fontSize: "clamp(2.8rem, 6vw, 5rem)" }}
                         >
                             {slide.headline}
@@ -82,7 +82,7 @@ export default function HeroSection() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.4, delay: 0.1 }}
-                            className="text-zinc-300 text-lg leading-relaxed mb-8 max-w-lg"
+                            className="text-zinc-300 line-clamp-3 text-lg leading-relaxed mb-8 max-w-lg"
                         >
                             {slide.sub}
                         </motion.p>
