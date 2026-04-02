@@ -1,26 +1,68 @@
+/* app/globals.css — Tailwind CSS v4 syntax */
+
+/* ─── 1. Google Fonts must come BEFORE @import "tailwindcss" ───────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap");
+
+/* ─── 2. Tailwind v4 — replaces @tailwind base/components/utilities ────────── */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── 3. Theme tokens — v4 CSS-first config (replaces tailwind.config.ts) ──── */
+@theme {
+    /* Fonts — generates font-sans and font-display utility classes */
+    --font-sans: "DM Sans", sans-serif;
+    --font-display: "Bebas Neue", sans-serif;
+
+    /* Custom animation — generates animate-marquee utility class */
+    --animate-marquee: marquee 30s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── 4. Keyframes — at root level, NOT inside @layer ──────────────────────── */
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── 5. Base styles ────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background-color: #09090b; /* zinc-950 */
+        color: #fff;
+    }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── 6. Custom utilities — v4 uses @utility, NOT @layer utilities { .class } ─ */
+@utility scrollbar-hide {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/*
+  NOTE: font-display and animate-marquee are now generated automatically
+  from @theme tokens above — no manual @utility needed for those.
+
+  font-display → --font-display: 'Bebas Neue', sans-serif
+  animate-marquee → --animate-marquee: marquee 30s linear infinite
+
+  Also note: letter-spacing: 0.01em on font-display headings is applied
+  inline via style prop in the components, since @theme tokens don't
+  support multi-property utilities. Alternatively add a separate
+  @utility heading-display { letter-spacing: 0.01em; } and compose both.
+*/
+
+/* ─── 7. Composed display heading utility ───────────────────────────────────── */
+/*
+  font-display from @theme only covers font-family.
+  This utility adds the tracking so you can use just "font-display" everywhere.
+*/
+@utility font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
 }
